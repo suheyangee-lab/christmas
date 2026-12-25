@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe1e8">
+<title>有一封约会邀请，等你拆开 ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#572c3b;font-family:"PingFang SC","Microsoft Yahei",system-ui,sans-serif;background-color:#ffdee7;background-image:linear-gradient(#ffffff40 50%,transparent 50%),linear-gradient(90deg,#ffffff40 50%,transparent 50%);background-size:42px 42px}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:42px 16px 32px;background:radial-gradient(ellipse,#fff7f6aa,transparent 75%)}
+article{position:relative;width:min(100%,460px);background:#fffdf8;border:2px solid #da899f;border-radius:32px;text-align:center;padding:38px clamp(20px,6vw,40px) 24px;box-shadow:0 7px #ffc2d1,0 9px #da899f,0 23px 50px #be527b29}
+article:before{content:"";position:absolute;inset:7px;border:1.5px dashed #f2b8c6;border-radius:25px;pointer-events:none}
+article:after{content:"";position:absolute;top:-14px;left:50%;width:120px;height:32px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(115deg,#ff90adcc 0 8px,#ffb3cacc 8px 16px);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+header{display:flex;align-items:center;justify-content:center;gap:12px;color:#ba4a70;letter-spacing:3px;font: bold 11px Georgia,serif;letter-spacing:3px}
+header:before,header:after{content:"";width:35px;border-top:1px solid #e89fb2}
+#bunny{display:block;width:min(100%,300px);margin:14px auto 4px;overflow:visible}
+#bunny.small{width:128px;margin:6px auto}
+.beat{animation:pulse 2s ease-in-out infinite;transform-origin:150px 158px}
+@keyframes pulse{50%{transform:scale(1.04)}}
+h1{font-size:clamp(21px,6.5vw,30px);line-height:1.35;margin:14px 0 9px;letter-spacing:.02em}
+p{font-size:14px;line-height:1.7;color:#986274;margin:0 0 22px}
+button,input{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;border:1.5px solid #efafc2;border-radius:17px;color:#794254;background:transparent;min-height:52px;font-weight:650;padding:10px 12px;transition:transform .18s}
+button:active{transform:scale(.95)}
+button.primary{background:linear-gradient(#ff83a8,#f95287);border-color:#f54d81;color:white;box-shadow:0 4px #d93c71,0 7px 15px #ff7ca445;width:100%;font-size:17px}
+.row{display:grid;grid-template-columns:1.13fr 1fr;gap:14px}
+#no{border-color:#dbccd0;color:#927780;font-size:15px}
+.options{display:grid;gap:10px;margin:18px 0 20px}
+.options button{text-align:left;background:white;font-size:15px;display:flex;align-items:center;gap:12px;padding:10px}
+.options b{border-radius:12px;background:#ffecf2;color:#cc426e;width:32px;height:32px;display:grid;place-items:center;flex:none}
+.options button[aria-pressed=true]{background:#fff0f5;border-color:#f45386;box-shadow:0 0 0 1px #f45386}
+.options button[aria-pressed=true] b{background:#f45386;color:white}
+footer{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:28px}
+i{width:6px;height:6px;border-radius:9px;background:#f4d5dc}
+i.on{background:#f36a95;width:21px}
+.back{position:absolute;top:25px;left:14px;border:none;color:#ba4a70;font-size:24px;min-height:40px}
+.letter{text-align:left;line-height:2;font-size:16px;background:repeating-linear-gradient(transparent 0 31px,#f8dce3 31px 32px);margin:16px 0 22px}
+.prize{position:relative;height:92px;display:grid;place-items:center;border-radius:16px;background:#fff0db;margin:16px 0;overflow:hidden;color:#9c4a43;font-weight:bold}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+input{width:100%;min-width:0;min-height:48px;display:block;padding:10px;border-radius:14px;border:1px solid #eca6bb;background:#fff;color:#702941;margin:10px 0 20px;text-align:center}
+dl{border-block:2px dashed #f3b4c5;padding:12px 0;margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14px;text-align:left}
+dt{color:#9f596e}dd{margin:0;text-align:right;font-weight:bold}
+dialog{position:fixed;width:min(86%,370px);border:2px solid #f895b3;color:inherit;background:#fffcf7;border-radius:25px;padding:24px;text-align:center;max-height:90vh}
+dialog::backdrop{background:#46152b77}
+strong{font:bold 56px Georgia;color:#f54881}
+#photo{width:100%;max-height:54vh;object-fit:contain}
+.pop{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.heart{position:fixed;pointer-events:none;color:#ff588a;font-size:24px;animation:fly 1.5s ease-out both;z-index:3}
+@keyframes fly{to{transform:translate(var(--x),-60vh) rotate(90deg);opacity:0}}
+@media(max-height:680px){#bunny{width:210px}#bunny.small{width:90px}article{padding-top:32px}footer{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+</style>
+<main><article>
+<header>DATE INVITATION</header>
+<svg id="bunny" viewBox="0 0 300 230" aria-label="一只红着脸的小兔子捧着爱心" role="img">
+<defs>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff9ab7"/><stop offset="1" stop-color="#ff5687"/></linearGradient>
+ <path id="love" d="M0 9C-24-6-9-17 0-7C9-17 24-6 0 9" fill="#ff85a9" stroke="#ce506e" stroke-width="1.5"/>
+ <path id="spark" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z" fill="#ffd77d" stroke="#b97750" stroke-width="1.2"/>
+</defs>
+<ellipse cx="150" cy="213" rx="104" ry="10" fill="#fbe0e4"/>
+<use href="#love" transform="translate(46 86) rotate(-20)"/><use href="#love" transform="translate(242 55) rotate(20) scale(1.2)"/>
+<use href="#love" transform="translate(265 129) rotate(12) scale(.7)"/>
+<use href="#spark" transform="translate(54 148)"/><use href="#spark" transform="translate(261 91)"/><use href="#spark" transform="translate(69 44) scale(.75)"/>
+<g stroke="#61343b" stroke-width="4" fill="#fffefa" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="150" cy="172" rx="66" ry="44"/>
+<path d="M102 79C74 35 91 4 109 10Q130 15 135 68Q148 65 165 68C171 5 202-3 211 22Q218 40 198 79C248 102 246 166 150 164C54 166 52 102 102 79Z"/>
+<path d="M111 66Q93 19 107 23Q119 28 122 65M178 65Q182 22 197 22Q208 26 188 67" fill="#ffb6c9" stroke="none"/>
+<g fill="#532b37" stroke="none"><ellipse cx="120" cy="108" rx="5" ry="7"/><ellipse cx="180" cy="108" rx="5" ry="7"/></g>
+<path d="M141 116Q145 125 150 116Q155 125 159 116" fill="none" stroke-width="3"/>
+<g fill="#ffadc1" stroke="none"><ellipse cx="100" cy="123" rx="14" ry="8"/><ellipse cx="200" cy="123" rx="14" ry="8"/></g>
+<path stroke="#ed7590" stroke-width="2" d="M97 121l-2 4m9-4-2 4m95-4-2 4m9-4-2 4"/>
+<ellipse cx="95" cy="195" rx="21" ry="24" transform="rotate(-30 95 195)"/><ellipse cx="205" cy="195" rx="21" ry="24" transform="rotate(30 205 195)"/>
+<g class="beat"><path d="M150 217C135 208 90 182 99 152C106 129 133 129 150 147C167 129 194 129 201 152C210 182 165 208 150 217Z" fill="url(#pink)"/>
+<path d="M111 157Q113 146 126 146" fill="none" stroke="white" stroke-width="6"/></g>
+<ellipse cx="96" cy="160" rx="18" ry="14" transform="rotate(30 96 160)"/><ellipse cx="204" cy="160" rx="18" ry="14" transform="rotate(-30 204 160)"/>
+</g></svg>
+<section></section><footer></footer></article></main>
+<dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),box=$('section'),modal=$('dialog');
+const choices={
+ 1:['那见面时，怎么打招呼？','我得提前练习一下，免得见到你就脸红。','给你一个大大的抱抱','假装偶遇，再牵走你','先对视三秒，谁笑谁请奶茶','暗号是「想我了没」'],
+ 2:['灵魂拷问 ① 去哪儿呀？','只要身边是你，我就已经很期待了。','吃饭看电影，爆米花分你一半','逛夜市，把好吃的挨个尝遍','去公园野餐，等一场日落','钻进小店，一起做对戒'],
+ 3:['灵魂拷问 ② 馋什么啦？','今天的热量，统统算在我头上。','咕嘟咕嘟的双人火锅','草莓蛋糕配冰拿铁','路边烤串，边走边吃','你负责猜，我负责点头'],
+ 7:['最后一关，想一起做什么？','给这一天留一点只属于我们的回忆。','拍一张贴脸的合照','戴同一副耳机，散步回家','互写一张给未来的明信片','靠在一起，数天上最亮的星星']
+};
+let page=0,answers={},score=0,prize='',date='',noCount=0;
+const btn=(s,fn)=>'<button class="primary" onclick="'+fn+'">'+s+'</button>';
+const title=(s,t)=>'<h1>'+s+'</h1><p>'+t+'</p>';
+function hearts(){
+ for(let j=0;j<18;j++){
+  const e=document.createElement('span');e.className='heart';e.textContent='♥';
+  e.style.cssText='left:'+Math.random()*100+'%;top:85%;--x:'+(Math.random()*160-80)+'px;animation-delay:'+Math.random()*.4+'s';
+  document.body.append(e);setTimeout(()=>e.remove(),2100)
+ }
+}
+function dodge(){
+ box.classList.remove('pop');
+ const el=$('#no'),r=el.getBoundingClientRect();
+ el.textContent=['不要哇','再想想嘛','No～','点不到嘿嘿','求求啦','我先溜啦'][noCount++%6];
+ el.style.cssText='position:fixed;z-index:5;background:#fffdfa;width:120px;';
+ const yes=$('.primary').getBoundingClientRect();
+ let x,y;
+ for(let k=0;k<50;k++){
+  x=10+Math.random()*(innerWidth-140);y=12+Math.random()*(innerHeight-80);
+  if((y+62<yes.top||y>yes.bottom+10||x+130<yes.left||x>yes.right+10)&&Math.hypot(r.x-x,r.y-y)>115)break
+ }
+ el.style.left=x+'px';el.style.top=y+'px'
+}
+function localDay(){
+ const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+function go(n){
+ page=n;$('#bunny').classList.toggle('small',n!==0);
+ $('footer').innerHTML=Array.from({length:9},(_,j)=>'<i class="'+(j===n?'on':'')+'"></i>').join('');
+ let out=n?'<button class="back" aria-label="上一步" onclick="go(page-1)">‹</button>':'';
+ if(!n)out+=title('可以和我一起约会嘛？','我想把下一次心动，约在见到你的那天。')+'<div class="row">'+btn('愿意 ♥','hearts();go(1)')+'<button id="no" onclick="dodge()">不愿意</button></div>';
+ if(choices[n]){
+  const [a,b,...items]=choices[n];
+  out+=title(a,b)+'<div class="options">'+items.map((v,i)=>'<button aria-pressed="'+(answers[n]===v)+'" onclick="pick(this,'+i+')"><b>'+'ABCD'[i]+'</b>'+v+'</button>').join('')+'</div>'+btn(n===7?'全部搞定 ♥':n===1?'说好啦，拉钩 ♥':'选好啦，下一题 →','next()')
+ }
+ if(n===4)out+='<h1>偷偷写给你的一封信</h1><div class="letter">还没出门，我就开始舍不得送你回家了。<br>我想和你坐同一边，肩膀挨着肩膀，偷偷看你笑。你要是问我在看什么，我就说，在看我今天、明天、还有往后每一天都想见的人。<br>其实我有点贪心。想要这次约会，也想要你日历上，所有还没写名字的周末。<br>好啦，隔着屏幕先亲你一下。啾！♡</div>'+btn('收到啦，回亲一下 ♥','hearts();go(5)');
+ if(n===5)out+=title('我们有多合拍呀？','把两颗心放在一起，听听心跳的答案。')+btn('测测我们的约会指数','match()');
+ if(n===6)out+=title('给你一张心动刮刮卡','用手指刮开涂层，再挑个见面的日子。')+'<div class="prize"></div><label>想在哪一天见面？<input type="date" min="'+localDay()+'" value="'+date+'" onchange="date=this.value"></label>'+btn('就这天啦 →','schedule()');
+ if(n===8)out+=title('我们的约会清单','说好了，这一天我们都要留给彼此。')+'<dl>'+rows().map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p>记得把清单发给我呀，我在微信等你 ♡</p><div class="row">'+btn('保存图片','save()')+'<button onclick="copyList()">复制清单</button></div>';
+ box.innerHTML=out;
+ if(n===6)scratch();
+ box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop');
+ scrollTo(0,0)
+}
+function pick(el,i){
+ answers[page]=choices[page][i+2];
+ for(const b of $('.options').children)b.setAttribute('aria-pressed',b===el)
+}
+function popup(html){
+ modal.innerHTML=html;
+ if(modal.showModal)modal.showModal();else modal.setAttribute('open','')
+}
+function closePop(){if(modal.close)modal.close();else modal.removeAttribute('open')}
+function tell(t){popup('<p>'+t+'</p>'+btn('知道啦','closePop()'))}
+function next(){
+ if(!answers[page])return tell('先挑一个最心动的选项吧 ♡');
+ if(page===7)hearts();go(page+1)
+}
+function match(){
+ score=score||97+Math.floor(Math.random()*4);
+ popup('<h1>我们的约会指数</h1><strong>'+score+'%</strong><p>心动超标，建议尽快见面！<br>测量工具是我偷偷偏向你的心。</p>'+btn('领取心动奖励 →','closePop();go(6)'))
+}
+function scratch(){
+ const area=$('.prize');
+ if(prize){area.textContent=prize;return}
+ const gift=['奶茶自由券 × 1','专属摄影师体验券 × 1','甜品任选券 × 1','下次约会优先点菜券 × 1'][Math.floor(Math.random()*4)];
+ area.textContent=gift;
+ const cv=document.createElement('canvas');cv.width=600;cv.height=180;area.append(cv);
+ const ctx=cv.getContext('2d');ctx.fillStyle='#f49db7';ctx.fillRect(0,0,600,180);
+ ctx.fillStyle='#ffe1eb';for(let i=0;i<600;i+=32)for(let j=0;j<180;j+=32)ctx.fillRect(i,j,5,5);
+ ctx.fillStyle='#673143';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillText('✧  刮 开 惊 喜  ✧',300,102);
+ ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=68;
+ let prev=null;
+ function rub(e){
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*180/r.height;
+  ctx.beginPath();ctx.moveTo(prev?prev.x:x,prev?prev.y:y);ctx.lineTo(x+.1,y);ctx.stroke();prev={x,y}
+ }
+ function reveal(){
+  if(prize)return;
+  prize=gift;area.textContent=gift;hearts()
+ }
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);rub(e)};
+ cv.onpointermove=e=>{if(prev)rub(e)};
+ cv.onpointerup=cv.onpointercancel=()=>{
+  prev=null;const pixels=ctx.getImageData(0,0,600,180).data;let count=0;
+  for(let i=3;i<pixels.length;i+=40)if(!pixels[i])count++;
+  if(count>2700)reveal()
+ };
+ cv.onclick=e=>{if(!window.PointerEvent||e.detail===0)reveal()};
+ cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','刮开奖品');
+ cv.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')reveal()};
+ area.reveal=reveal
+}
+function schedule(){
+ if(!prize){$('.prize').reveal();tell('你抽到了「'+prize+'」！');return}
+ date=$('input').value;
+ if(!date||date<localDay())return tell('选今天或未来的某一天吧 ♡');
+ go(7)
+}
+function rows(){return [['见面日期',date],['见面暗号',answers[1]],['约会安排',answers[2]],['想吃的',answers[3]],['约会指数',score+'%'],['刮中奖品',prize],['一起完成',answers[7]]]}
+async function copyList(){
+ const text='♡ 我们的约会清单 ♡\n'+rows().map(r=>r.join('  ')).join('\n');
+ try{await navigator.clipboard.writeText(text);tell('已复制，去微信粘贴给我吧！')}
+ catch{popup('<p>长按下方文字，选择复制</p><div style="white-space:pre-wrap;user-select:all;text-align:left;margin-bottom:20px">'+text+'</div>'+btn('完成','closePop()'))}
+}
+function save(){
+ const cv=document.createElement('canvas');cv.width=900;cv.height=1160;
+ const ctx=cv.getContext('2d');ctx.fillStyle='#ffdde7';ctx.fillRect(0,0,900,1160);
+ ctx.fillStyle='#fffcf6';ctx.fillRect(38,38,824,1084);
+ ctx.fillStyle='#d54070';ctx.font='bold 55px sans-serif';ctx.textAlign='center';ctx.fillText('♡ 我们的约会清单 ♡',450,160);
+ rows().forEach(([k,v],i)=>{
+  const y=290+96*i;
+  ctx.font='32px sans-serif';ctx.fillStyle='#a05569';ctx.textAlign='left';ctx.fillText(k,90,y);
+  ctx.fillStyle='#552939';ctx.textAlign='right';ctx.fillText(v,810,y,530);
+  ctx.fillStyle='#f9d4df';ctx.fillRect(90,y+29,720,2)
+ });
+ ctx.textAlign='center';ctx.fillStyle='#cf4771';ctx.fillText('想见你，想得不得了。',450,1030);
+ popup('<p>长按图片保存，电脑上可右键另存</p><img id="photo" alt="约会清单图片">'+btn('收好啦','closePop()'));
+ $('#photo').src=cv.toDataURL()
+}
+go(0)
+</script>
+</html>
